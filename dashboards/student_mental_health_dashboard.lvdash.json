@@ -1,0 +1,3884 @@
+{
+  "datasets": [
+    {
+      "name": "08aaf8bd",
+      "displayName": "Students",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.student_mental_health.gold_students_eligible;"
+      ]
+    },
+    {
+      "name": "c88a047c",
+      "displayName": "Overall KPIs",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.student_mental_health.gold_overall_kpis;"
+      ]
+    },
+    {
+      "name": "2e175c19",
+      "displayName": "Student Comparison",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.student_mental_health.gold_student_type_comparison;"
+      ]
+    },
+    {
+      "name": "a990eda0",
+      "displayName": "Length of Stay",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.student_mental_health.gold_length_of_stay_analysis\n",
+        "ORDER BY stay_group_order;"
+      ]
+    },
+    {
+      "name": "6e0939df",
+      "displayName": "Correlations",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.student_mental_health.gold_correlation_analysis\n",
+        "ORDER BY analysis_group;"
+      ]
+    },
+    {
+      "name": "af47b7dc",
+      "displayName": "Support Responses",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.student_mental_health.gold_support_analysis\n",
+        "ORDER BY support_source, response_label;"
+      ]
+    },
+    {
+      "name": "3f89597a",
+      "displayName": "Demographics",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.student_mental_health.gold_demographic_profiles\n",
+        "ORDER BY demographic_dimension, demographic_category;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "195da81d",
+      "displayName": "Executive Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "936492de",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# International Student Mental Health Analytics\n",
+                    "\n",
+                    "## Executive Overview\n",
+                    "\n",
+                    "Descriptive analysis of student demographics, mental health indicators and support responses."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 9,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "total-students",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c88a047c",
+                  "fields": [
+                    {
+                      "name": "sum(total_students)",
+                      "expression": "SUM(`total_students`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "`Total Students`",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_students)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "international-students",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c88a047c",
+                  "fields": [
+                    {
+                      "name": "sum(international_students)",
+                      "expression": "SUM(`international_students`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "International Students",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(international_students)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "domestic-students",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c88a047c",
+                  "fields": [
+                    {
+                      "name": "sum(domestic_students)",
+                      "expression": "SUM(`domestic_students`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Domestic Students",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(domestic_students)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "international-share",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c88a047c",
+                  "fields": [
+                    {
+                      "name": "sum(international_percentage)",
+                      "expression": "SUM(`international_percentage`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "International Share",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(international_percentage)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "avg-age",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c88a047c",
+                  "fields": [
+                    {
+                      "name": "sum(avg_age)",
+                      "expression": "SUM(`avg_age`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Average Age",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_age)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 4,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "avg-length-of-stay",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c88a047c",
+                  "fields": [
+                    {
+                      "name": "sum(avg_length_of_stay)",
+                      "expression": "SUM(`avg_length_of_stay`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Average Length of Stay",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_length_of_stay)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-depression-score",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c88a047c",
+                  "fields": [
+                    {
+                      "name": "sum(avg_depression_score)",
+                      "expression": "SUM(`avg_depression_score`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Mean Depression Score",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_depression_score)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-social-connectedness",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c88a047c",
+                  "fields": [
+                    {
+                      "name": "sum(avg_social_connectedness)",
+                      "expression": "SUM(`avg_social_connectedness`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Mean Social Connectedness",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_social_connectedness)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 6,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-acculturative-stress",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c88a047c",
+                  "fields": [
+                    {
+                      "name": "sum(avg_acculturative_stress)",
+                      "expression": "SUM(`avg_acculturative_stress`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Mean Acculturative Stress",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_acculturative_stress)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "student-type-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2e175c19",
+                  "fields": [
+                    {
+                      "name": "sum(total_students)",
+                      "expression": "SUM(`total_students`)"
+                    },
+                    {
+                      "name": "student_type",
+                      "expression": "`student_type`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Student Type Distribution",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(total_students)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Number of students"
+                  }
+                },
+                "color": {
+                  "fieldName": "student_type",
+                  "legend": {
+                    "hide": false,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "International",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      },
+                      {
+                        "value": "Domestic",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "gender-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "sum(total_students)",
+                      "expression": "SUM(`total_students`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Gender')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Gender Distribution",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_students)",
+                  "axis": {
+                    "title": "Number of students"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 8,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "academic-level-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "sum(total_students)",
+                      "expression": "SUM(`total_students`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Academic_level')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Academic Level Distribution",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_students)",
+                  "axis": {
+                    "title": "Number of students"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Graduate",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      },
+                      {
+                        "value": "Undergraduate",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "regional-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "sum(total_students)",
+                      "expression": "SUM(`total_students`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Region')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Regional Distribution",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_students)",
+                  "axis": {
+                    "title": "Number of students"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 14,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "92617204",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "### Data Quality and Analytical Scope\n",
+                    "\n",
+                    "The original dataset contains 286 records. Following data quality assessment, 268 records (93.71%) were retained for analysis, while 18 records (6.29%) were excluded due to missing key analytical variables. The data were processed using a Bronze–Silver–Gold architecture in Databricks. Original records are preserved in the Bronze layer, while the dashboard uses validated analytical views from the Gold layer. All reported statistics are descriptive."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 20,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "16defed6",
+      "displayName": "Student Comparison",
+      "layout": [
+        {
+          "widget": {
+            "name": "645fad70",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# International vs. Domestic Student Comparison\n",
+                    "\n",
+                    "## Mental Health Indicators\n",
+                    "\n",
+                    "Descriptive comparison of depression scores, social connectedness and acculturative stress across international and domestic students."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-depression-score-by-student-type",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2e175c19",
+                  "fields": [
+                    {
+                      "name": "student_type",
+                      "expression": "`student_type`"
+                    },
+                    {
+                      "name": "avg(avg_depression_score)",
+                      "expression": "AVG(`avg_depression_score`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Mean Depression Score",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 1
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "student_type",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_depression_score)",
+                  "axis": {
+                    "title": "Mean of depression score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "student_type",
+                  "legend": {
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Domestic",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      },
+                      {
+                        "value": "International",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-social-connectedness",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2e175c19",
+                  "fields": [
+                    {
+                      "name": "student_type",
+                      "expression": "`student_type`"
+                    },
+                    {
+                      "name": "avg(avg_social_connectedness)",
+                      "expression": "AVG(`avg_social_connectedness`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Mean Social Connectedness",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "student_type",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_social_connectedness)",
+                  "axis": {
+                    "title": "Mean of social connectednes"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "student_type",
+                  "legend": {
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Domestic",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      },
+                      {
+                        "value": "International",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-acculturative-stress",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2e175c19",
+                  "fields": [
+                    {
+                      "name": "student_type",
+                      "expression": "`student_type`"
+                    },
+                    {
+                      "name": "avg(avg_acculturative_stress)",
+                      "expression": "AVG(`avg_acculturative_stress`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Mean Acculturative Stress",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "student_type",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_acculturative_stress)",
+                  "axis": {
+                    "title": "Mean of acculturative stress"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "student_type",
+                  "legend": {
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Domestic",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      },
+                      {
+                        "value": "International",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "descriptive-statistics",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2e175c19",
+                  "fields": [
+                    {
+                      "name": "student_type",
+                      "expression": "`student_type`"
+                    },
+                    {
+                      "name": "total_students",
+                      "expression": "`total_students`"
+                    },
+                    {
+                      "name": "avg_depression_score",
+                      "expression": "`avg_depression_score`"
+                    },
+                    {
+                      "name": "median_depression_score",
+                      "expression": "`median_depression_score`"
+                    },
+                    {
+                      "name": "sd_depression_score",
+                      "expression": "`sd_depression_score`"
+                    },
+                    {
+                      "name": "avg_social_connectedness",
+                      "expression": "`avg_social_connectedness`"
+                    },
+                    {
+                      "name": "sd_social_connectedness",
+                      "expression": "`sd_social_connectedness`"
+                    },
+                    {
+                      "name": "avg_acculturative_stress",
+                      "expression": "`avg_acculturative_stress`"
+                    },
+                    {
+                      "name": "sd_acculturative_stress",
+                      "expression": "`sd_acculturative_stress`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Descriptive Statistics",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "student_type"
+                  },
+                  {
+                    "fieldName": "total_students"
+                  },
+                  {
+                    "fieldName": "avg_depression_score"
+                  },
+                  {
+                    "fieldName": "median_depression_score"
+                  },
+                  {
+                    "fieldName": "sd_depression_score"
+                  },
+                  {
+                    "fieldName": "avg_social_connectedness"
+                  },
+                  {
+                    "fieldName": "sd_social_connectedness"
+                  },
+                  {
+                    "fieldName": "avg_acculturative_stress"
+                  },
+                  {
+                    "fieldName": "sd_acculturative_stress"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "0588cae7",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "### Interpretation and Limitations\n",
+                    "\n",
+                    "The analysis compares 201 international and 67 domestic students. Differences in mean scores are descriptive and have not been tested for statistical significance.\n",
+                    "\n",
+                    "Unequal sample sizes and potential confounding variables should be considered when interpreting group differences. The observed differences do not establish causal relationships."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "3c26c2a0",
+      "displayName": "Length of Stay",
+      "layout": [
+        {
+          "widget": {
+            "name": "07e9b7b8",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# Length-of-Stay Analysis\n",
+                    "\n",
+                    "## International Students\n",
+                    "\n",
+                    "Descriptive analysis of depression scores, social connectedness and acculturative stress across different lengths of stay among international students (N = 201)."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "student-distribution-length-stay-1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a990eda0",
+                  "fields": [
+                    {
+                      "name": "stay_group",
+                      "expression": "`stay_group`"
+                    },
+                    {
+                      "name": "sum(total_students)",
+                      "expression": "SUM(`total_students`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Student Distribution by Length of Stay",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "stay_group",
+                  "axis": {
+                    "title": "Stay group"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_students)",
+                  "axis": {
+                    "title": "Number of students"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-depression-score-length-of-stay",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a990eda0",
+                  "fields": [
+                    {
+                      "name": "stay_group",
+                      "expression": "`stay_group`"
+                    },
+                    {
+                      "name": "avg(avg_depression_score)",
+                      "expression": "AVG(`avg_depression_score`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Mean Depression Score by Length of Stay**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "lineShape": "linear"
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "stay_group",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_depression_score)",
+                  "axis": {
+                    "title": "Mean of depression"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-social-connectedness",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a990eda0",
+                  "fields": [
+                    {
+                      "name": "stay_group",
+                      "expression": "`stay_group`"
+                    },
+                    {
+                      "name": "sum(avg_social_connectedness)",
+                      "expression": "SUM(`avg_social_connectedness`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Mean Social Connectedness**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "stay_group",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(avg_social_connectedness)",
+                  "axis": {
+                    "title": "Mean of social connectedness"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-acculturative-stress",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a990eda0",
+                  "fields": [
+                    {
+                      "name": "stay_group",
+                      "expression": "`stay_group`"
+                    },
+                    {
+                      "name": "sum(avg_acculturative_stress)",
+                      "expression": "SUM(`avg_acculturative_stress`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Mean Acculturative Stress**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "stay_group",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(avg_acculturative_stress)",
+                  "axis": {
+                    "title": "Mean of acculturative stress"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "4d618317",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "### Methodological Notes\n",
+                    "\n",
+                    "This analysis includes international students only (N = 201). Length of stay was grouped into four categories (1, 2, 3 and 4+) to reduce the impact of small sample sizes in the upper categories.\n",
+                    "\n",
+                    "The line charts represent cross-sectional group averages rather than longitudinal changes within individual students. The original measurement unit requires confirmation from the source documentation."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "6cc95e23",
+      "displayName": "Correlation Analysis",
+      "layout": [
+        {
+          "widget": {
+            "name": "c70bd4ae",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# Correlation Analysis\n",
+                    "\n",
+                    "## Relationships Between Mental Health Indicators\n",
+                    "\n",
+                    "Exploratory analysis of Pearson correlations between depression, social connectedness, acculturative stress and length of stay among international and domestic students (N = 268)."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "depression-vs-social-connectedness",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "08aaf8bd",
+                  "fields": [
+                    {
+                      "name": "student_type",
+                      "expression": "`student_type`"
+                    },
+                    {
+                      "name": "social_connectedness_score",
+                      "expression": "`social_connectedness_score`"
+                    },
+                    {
+                      "name": "depression_score",
+                      "expression": "`depression_score`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Depression vs. Social Connectedness**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "social_connectedness_score",
+                  "axis": {
+                    "title": "Social connectedness score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "depression_score",
+                  "axis": {
+                    "title": "Depresion score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "student_type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "depression-vs-acculturative-stress",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "08aaf8bd",
+                  "fields": [
+                    {
+                      "name": "student_type",
+                      "expression": "`student_type`"
+                    },
+                    {
+                      "name": "acculturative_stress_score",
+                      "expression": "`acculturative_stress_score`"
+                    },
+                    {
+                      "name": "depression_score",
+                      "expression": "`depression_score`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Depression vs. Acculturative Stress",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "acculturative_stress_score",
+                  "axis": {
+                    "title": "Acculturative score stress"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "depression_score",
+                  "axis": {
+                    "title": "Depression score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "student_type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "social-connectedness-acculturative-stress",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "08aaf8bd",
+                  "fields": [
+                    {
+                      "name": "student_type",
+                      "expression": "`student_type`"
+                    },
+                    {
+                      "name": "acculturative_stress_score",
+                      "expression": "`acculturative_stress_score`"
+                    },
+                    {
+                      "name": "social_connectedness_score",
+                      "expression": "`social_connectedness_score`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Social Connectedness vs. Acculturative Stress**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "acculturative_stress_score",
+                  "axis": {
+                    "title": "Acculturative stress score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "social_connectedness_score",
+                  "axis": {
+                    "title": "Social connectedness score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "student_type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "length-of-stay-vs-depression",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "08aaf8bd",
+                  "fields": [
+                    {
+                      "name": "student_type",
+                      "expression": "`student_type`"
+                    },
+                    {
+                      "name": "length_of_stay",
+                      "expression": "`length_of_stay`"
+                    },
+                    {
+                      "name": "depression_score",
+                      "expression": "`depression_score`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Length of Stay vs. DepressionPending",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "length_of_stay",
+                  "axis": {
+                    "title": "Lenght of stay"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "depression_score",
+                  "axis": {
+                    "title": "Depression score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "student_type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 9,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "pearson-correlation-coefficients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6e0939df",
+                  "fields": [
+                    {
+                      "name": "analysis_group",
+                      "expression": "`analysis_group`"
+                    },
+                    {
+                      "name": "total_students",
+                      "expression": "`total_students`"
+                    },
+                    {
+                      "name": "corr_depression_social",
+                      "expression": "`corr_depression_social`"
+                    },
+                    {
+                      "name": "corr_depression_stress",
+                      "expression": "`corr_depression_stress`"
+                    },
+                    {
+                      "name": "corr_social_stress",
+                      "expression": "`corr_social_stress`"
+                    },
+                    {
+                      "name": "corr_stay_depression",
+                      "expression": "`corr_stay_depression`"
+                    },
+                    {
+                      "name": "corr_stay_social",
+                      "expression": "`corr_stay_social`"
+                    },
+                    {
+                      "name": "corr_stay_stress",
+                      "expression": "`corr_stay_stress`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "`Pearson Correlation Coefficients`",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "analysis_group"
+                  },
+                  {
+                    "fieldName": "total_students"
+                  },
+                  {
+                    "fieldName": "corr_depression_social"
+                  },
+                  {
+                    "fieldName": "corr_depression_stress"
+                  },
+                  {
+                    "fieldName": "corr_social_stress"
+                  },
+                  {
+                    "fieldName": "corr_stay_depression"
+                  },
+                  {
+                    "fieldName": "corr_stay_social"
+                  },
+                  {
+                    "fieldName": "corr_stay_stress"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "student-type",
+            "queries": [
+              {
+                "name": "dashboards/01f1ea6793b213cda6dd5ef6a20a8055/datasets/01f1ea6803591b58af9bdead908a5b21_student_type",
+                "query": {
+                  "datasetName": "08aaf8bd",
+                  "fields": [
+                    {
+                      "name": "student_type",
+                      "expression": "`student_type`"
+                    },
+                    {
+                      "name": "student_type_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "Domestic"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Student type",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "student_type",
+                    "queryName": "dashboards/01f1ea6793b213cda6dd5ef6a20a8055/datasets/01f1ea6803591b58af9bdead908a5b21_student_type"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "dbf9d0f0",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "Pearson correlation coefficients for the full sample and individual student groups. These precomputed statistics are not affected by the Student type filter."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "8a08f285",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "### Statistical Interpretation\n",
+                    "\n",
+                    "Pearson correlation coefficients quantify the direction and strength of linear associations between numerical variables.\n",
+                    "\n",
+                    "Correlation does not imply causation. Statistical significance, confidence intervals and potential confounding variables have not been evaluated in this dashboard.\n",
+                    "\n",
+                    "The Student type filter applies to the scatter plots only. The correlation table presents precomputed coefficients for the full sample and both student groups."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 19,
+            "width": 12,
+            "height": 3
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "702e6740",
+      "displayName": "Support Responses",
+      "layout": [
+        {
+          "widget": {
+            "name": "b41431e5",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# Support Responses\n",
+                    "\n",
+                    "## Social Support and Mental Health Indicators\n",
+                    "\n",
+                    "Descriptive analysis of partner, friends and parents support responses in relation to depression, social connectedness and acculturative stress among students (N = 268)."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "support-response-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "af47b7dc",
+                  "fields": [
+                    {
+                      "name": "response_label",
+                      "expression": "`response_label`"
+                    },
+                    {
+                      "name": "support_source",
+                      "expression": "`support_source`"
+                    },
+                    {
+                      "name": "sum(total_students)",
+                      "expression": "SUM(`total_students`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Support Response Distribution",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "support_source",
+                  "axis": {
+                    "hideTitle": false,
+                    "title": "Support source"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_students)",
+                  "axis": {
+                    "title": "Number of Students"
+                  },
+                  "scale": {
+                    "type": "quantitative",
+                    "reverse": false
+                  }
+                },
+                "color": {
+                  "fieldName": "response_label",
+                  "legend": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-depression-score-support-response",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "af47b7dc",
+                  "fields": [
+                    {
+                      "name": "response_label",
+                      "expression": "`response_label`"
+                    },
+                    {
+                      "name": "support_source",
+                      "expression": "`support_source`"
+                    },
+                    {
+                      "name": "avg(avg_depression_score)",
+                      "expression": "AVG(`avg_depression_score`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Mean Depression Score by Support Response**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "support_source",
+                  "axis": {
+                    "title": "Support source"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_depression_score)",
+                  "axis": {
+                    "title": "Mean Depresseion score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "response_label",
+                  "legend": {
+                    "hideTitle": true,
+                    "hide": false
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-social-connectedness-support-response",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "af47b7dc",
+                  "fields": [
+                    {
+                      "name": "response_label",
+                      "expression": "`response_label`"
+                    },
+                    {
+                      "name": "support_source",
+                      "expression": "`support_source`"
+                    },
+                    {
+                      "name": "avg(avg_social_connectedness)",
+                      "expression": "AVG(`avg_social_connectedness`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Mean Social Connectedness by Support Response**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "support_source",
+                  "axis": {
+                    "title": "Support source"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_social_connectedness)",
+                  "axis": {
+                    "title": "Meam social connectedness"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "response_label",
+                  "legend": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "mean-acculturative-stress-support-response",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "af47b7dc",
+                  "fields": [
+                    {
+                      "name": "response_label",
+                      "expression": "`response_label`"
+                    },
+                    {
+                      "name": "support_source",
+                      "expression": "`support_source`"
+                    },
+                    {
+                      "name": "avg(avg_acculturative_stress)",
+                      "expression": "AVG(`avg_acculturative_stress`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Mean Acculturative Stress by Support Response",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "support_source",
+                  "axis": {
+                    "title": "Support source"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_acculturative_stress)",
+                  "axis": {
+                    "title": "Mean acculturative stress"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "response_label",
+                  "legend": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 9,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "support-response-descriptive-statistics",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "af47b7dc",
+                  "fields": [
+                    {
+                      "name": "support_source",
+                      "expression": "`support_source`"
+                    },
+                    {
+                      "name": "response_label",
+                      "expression": "`response_label`"
+                    },
+                    {
+                      "name": "total_students",
+                      "expression": "`total_students`"
+                    },
+                    {
+                      "name": "response_percentage",
+                      "expression": "`response_percentage`"
+                    },
+                    {
+                      "name": "avg_depression_score",
+                      "expression": "`avg_depression_score`"
+                    },
+                    {
+                      "name": "sd_depression_score",
+                      "expression": "`sd_depression_score`"
+                    },
+                    {
+                      "name": "median_depression_score",
+                      "expression": "`median_depression_score`"
+                    },
+                    {
+                      "name": "avg_social_connectedness",
+                      "expression": "`avg_social_connectedness`"
+                    },
+                    {
+                      "name": "sd_social_connectedness",
+                      "expression": "`sd_social_connectedness`"
+                    },
+                    {
+                      "name": "avg_acculturative_stress",
+                      "expression": "`avg_acculturative_stress`"
+                    },
+                    {
+                      "name": "sd_acculturative_stress",
+                      "expression": "`sd_acculturative_stress`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`total_students`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "`Support Response Descriptive Statistics`",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "support_source",
+                    "displayName": "Support source"
+                  },
+                  {
+                    "fieldName": "response_label",
+                    "columnWidth": 158,
+                    "displayName": "Response category"
+                  },
+                  {
+                    "fieldName": "total_students",
+                    "columnWidth": 45,
+                    "displayName": "N"
+                  },
+                  {
+                    "fieldName": "response_percentage",
+                    "displayName": "Response share (%)"
+                  },
+                  {
+                    "fieldName": "avg_depression_score",
+                    "displayName": "Mean depression"
+                  },
+                  {
+                    "fieldName": "sd_depression_score",
+                    "displayName": "SD depression"
+                  },
+                  {
+                    "fieldName": "median_depression_score",
+                    "displayName": "Median depression"
+                  },
+                  {
+                    "fieldName": "avg_social_connectedness",
+                    "displayName": "Mean social connectedness"
+                  },
+                  {
+                    "fieldName": "sd_social_connectedness",
+                    "displayName": "SD social connectedness"
+                  },
+                  {
+                    "fieldName": "avg_acculturative_stress",
+                    "displayName": "Mean acculturative stress"
+                  },
+                  {
+                    "fieldName": "sd_acculturative_stress",
+                    "displayName": "SD acculturative stress"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 2
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "support-source",
+            "queries": [
+              {
+                "name": "dashboards/01f1ea6793b213cda6dd5ef6a20a8055/datasets/01f1ea69560b12cc8ed09910083a0287_support_source",
+                "query": {
+                  "datasetName": "af47b7dc",
+                  "fields": [
+                    {
+                      "name": "support_source",
+                      "expression": "`support_source`"
+                    },
+                    {
+                      "name": "support_source_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Support source",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "support_source",
+                    "queryName": "dashboards/01f1ea6793b213cda6dd5ef6a20a8055/datasets/01f1ea69560b12cc8ed09910083a0287_support_source"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "1ea6e96a",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "### Methodological Notes\n",
+                    "\n",
+                    "Support responses were standardized into binary Yes/No categories for three sources: Friends, Parents and Partner.\n",
+                    "\n",
+                    "Response percentages are calculated separately for each support source. Students may respond to multiple support items; therefore, counts across sources should not be interpreted as unique student counts.\n",
+                    "\n",
+                    "Observed differences in mental health indicators are descriptive and do not establish causal effects of social support. The precise interpretation of the response categories requires confirmation from the original questionnaire."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 20,
+            "width": 12,
+            "height": 3
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "e9bc98db",
+      "displayName": "Demographic Profiles",
+      "layout": [
+        {
+          "widget": {
+            "name": "7bdc3f8d",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# Demographic Profiles\n",
+                    "\n",
+                    "## Demographic Differences in Mental Health Indicators\n",
+                    "\n",
+                    "Descriptive analysis of depression, social connectedness and acculturative stress across gender, academic level<br>and regional groups among students (N = 268)."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "depression-by-gender",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "avg(avg_depression_score)",
+                      "expression": "AVG(`avg_depression_score`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Gender')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Depression by Gender",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_depression_score)",
+                  "axis": {
+                    "title": "Mean depression score "
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hideTitle": true,
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "depression-by-academic-level",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "avg(avg_depression_score)",
+                      "expression": "AVG(`avg_depression_score`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Academic_level')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Depression by Academic Level",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_depression_score)",
+                  "axis": {
+                    "title": "Mean depression score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hide": true,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Graduate",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      },
+                      {
+                        "value": "Undergraduate",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 3,
+            "width": 3,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "depression-by-region",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "avg(avg_depression_score)",
+                      "expression": "AVG(`avg_depression_score`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Region')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Depression by Region",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_depression_score)",
+                  "axis": {
+                    "title": "Mean depression score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hideTitle": true,
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 3,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "64c13d45",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "<span style=\"text-align:justify;display:block;\">Gender</span>"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "1d2010a1",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "Academic Level"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "1e6e50e2",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "Region"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 2,
+            "width": 5,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "social-connectedness-by-gender",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "avg(avg_social_connectedness)",
+                      "expression": "AVG(`avg_social_connectedness`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Gender')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Social Connectedness by Gender",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_social_connectedness)",
+                  "axis": {
+                    "title": "Mean social connectedness"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hideTitle": true,
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 3,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "social-connectedness-by-academic-level-1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "avg(avg_social_connectedness)",
+                      "expression": "AVG(`avg_social_connectedness`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Academic_level')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Social Connectedness by Academic Level",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_social_connectedness)",
+                  "axis": {
+                    "hideTitle": false,
+                    "title": "Mean social connectednes"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hideTitle": true,
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Graduate",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      },
+                      {
+                        "value": "Undergraduate",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 8,
+            "width": 3,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "social-connectedness-region",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "avg(avg_social_connectedness)",
+                      "expression": "AVG(`avg_social_connectedness`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Region')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Social Connectedness by Region",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_social_connectedness)",
+                  "axis": {
+                    "title": "Mean social connectedness"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hideTitle": true,
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 8,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "acculturative-stress-by-gender",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "avg(avg_acculturative_stress)",
+                      "expression": "AVG(`avg_acculturative_stress`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Gender')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Acculturative Stress by Gender",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_acculturative_stress)",
+                  "axis": {
+                    "title": "Mean accuulturative stress"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 3,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "acculturative-stress-academic-level",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "avg(avg_acculturative_stress)",
+                      "expression": "AVG(`avg_acculturative_stress`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Academic_level')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Acculturative Stress by Academic Level",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_acculturative_stress)",
+                  "axis": {
+                    "title": "Mean acculturative stress"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hideTitle": true,
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Graduate",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      },
+                      {
+                        "value": "Undergraduate",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 13,
+            "width": 3,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "acculturative-stress-region",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "sum(avg_acculturative_stress)",
+                      "expression": "SUM(`avg_acculturative_stress`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`demographic_dimension` IN ('Region')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Acculturative Stress by Region",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "demographic_category",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(avg_acculturative_stress)",
+                  "axis": {
+                    "title": "Mean acculturative stress"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "demographic_category",
+                  "legend": {
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 13,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "demographic-descriptive-statistics",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_dimension",
+                      "expression": "`demographic_dimension`"
+                    },
+                    {
+                      "name": "demographic_category",
+                      "expression": "`demographic_category`"
+                    },
+                    {
+                      "name": "total_students",
+                      "expression": "`total_students`"
+                    },
+                    {
+                      "name": "sample_percentage",
+                      "expression": "`sample_percentage`"
+                    },
+                    {
+                      "name": "international_students",
+                      "expression": "`international_students`"
+                    },
+                    {
+                      "name": "domestic_students",
+                      "expression": "`domestic_students`"
+                    },
+                    {
+                      "name": "avg_age",
+                      "expression": "`avg_age`"
+                    },
+                    {
+                      "name": "avg_depression_score",
+                      "expression": "`avg_depression_score`"
+                    },
+                    {
+                      "name": "sd_depression_score",
+                      "expression": "`sd_depression_score`"
+                    },
+                    {
+                      "name": "avg_social_connectedness",
+                      "expression": "`avg_social_connectedness`"
+                    },
+                    {
+                      "name": "avg_acculturative_stress",
+                      "expression": "`avg_acculturative_stress`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`demographic_dimension`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "`Demographic Descriptive Statistics`",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "demographic_dimension",
+                    "displayName": "Demographic dimension"
+                  },
+                  {
+                    "fieldName": "demographic_category",
+                    "displayName": "Category"
+                  },
+                  {
+                    "fieldName": "total_students",
+                    "displayName": "N"
+                  },
+                  {
+                    "fieldName": "sample_percentage",
+                    "displayName": "Sample share (%)"
+                  },
+                  {
+                    "fieldName": "international_students",
+                    "displayName": "International students"
+                  },
+                  {
+                    "fieldName": "domestic_students",
+                    "displayName": "Domestic students"
+                  },
+                  {
+                    "fieldName": "avg_age",
+                    "displayName": "Mean age"
+                  },
+                  {
+                    "fieldName": "avg_depression_score",
+                    "displayName": "Mean depression"
+                  },
+                  {
+                    "fieldName": "sd_depression_score",
+                    "displayName": "SD depression"
+                  },
+                  {
+                    "fieldName": "avg_social_connectedness",
+                    "displayName": "Mean social connectedness"
+                  },
+                  {
+                    "fieldName": "avg_acculturative_stress",
+                    "displayName": "Mean acculturative stress"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 19,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "demographic-dimension",
+            "queries": [
+              {
+                "name": "dashboards/01f1ea6793b213cda6dd5ef6a20a8055/datasets/01f1ea6974cf1c5ea23feac1e813c2dc_demographic_dimension",
+                "query": {
+                  "datasetName": "3f89597a",
+                  "fields": [
+                    {
+                      "name": "demographic_dimension",
+                      "expression": "`demographic_dimension`"
+                    },
+                    {
+                      "name": "demographic_dimension_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Demographic dimension",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "demographic_dimension",
+                    "queryName": "dashboards/01f1ea6793b213cda6dd5ef6a20a8055/datasets/01f1ea6974cf1c5ea23feac1e813c2dc_demographic_dimension"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "8f39735e",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "### Interpretation and Limitations\n",
+                    "\n",
+                    "Demographic comparisons are based on gender, academic level and region. Sample percentages are calculated separately within each demographic dimension.\n",
+                    "\n",
+                    "Differences in subgroup sizes and potential confounding between demographic characteristics and student type should be considered when interpreting the results.\n",
+                    "\n",
+                    "The Demographic dimension filter applies to the descriptive statistics table only, allowing all nine charts to remain visible."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 26,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

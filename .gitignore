@@ -1,0 +1,56 @@
+
+# ==========================================
+# Data protection
+# ==========================================
+data/*
+!data/README.md
+
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.delta
+*.db
+*.sqlite
+
+# ==========================================
+# Credentials and authentication
+# ==========================================
+.env
+.env.*
+!.env.example
+.databrickscfg
+.databricks/
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# ==========================================
+# Operating system files
+# ==========================================
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# IDE and editor files
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# ==========================================
+# Python and Jupyter
+# ==========================================
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+*.log
+.cache/
